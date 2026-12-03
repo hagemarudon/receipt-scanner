@@ -52,3 +52,33 @@ python tests/smoke_bundle.py dist/ScanText  # exe 化したものが実際に 3 
 - `docs/ARCHITECTURE.md` 構成の詳細 / `docs/TEST_PLAN.md` テスト方針とカバレッジ目標
 - `docs/DEPLOY_CHECKLIST.md` オフライン PC への導入手順 / `docs/USER_GUIDE.md` 利用者向けの使い方 (画面を変えたらここも直す)
 - `docs/DESIGN_handwriting.md` と `docs/adr/` 手書き問診票対応の設計 (未実装、提案段階)。テストに本物の患者データを使わない
+
+<!-- agent-split:start -->
+## ClaudeとAntigravityの作業の割り振り（Orcaで作業しているときだけ）
+
+Orcaがない環境（クラウドのセッションなど）では、この節は無視する。
+
+迷ったら「この作業でミスしたら1時間以上かかるか？」で決める。かかるならClaude、かからないならAntigravity。数行で終わる作業は、任せずに自分で行う。
+
+### Claudeが担当
+- 設計・方針決め、CLAUDE.mdやスキルに沿った進行
+- Xcodeのビルドエラーやテスト失敗を直し続ける作業
+- GitHub Actions・Xcode Cloud・署名・App Store Connectの作業
+- 原因がわからない不具合の調査（詰まったらAntigravityにも同じ調査をさせて比べる）
+- 設計とマージの判断
+
+### Antigravity（モデルはGemini 4 Neon。軽い作業はHydrogen）が担当
+- リポジトリ全体や長いログを読む作業（「この関数はどこで使われてる？」など）
+- SwiftUIの画面づくり、見た目の調整
+- 機械的な大量修正（名前の変更、文言の置き換え、多数ファイルへの同じ修正）
+- テストコードを書く
+- 不具合の画面録画やスクショを見て説明する作業
+- ファイル探し、要約、README・App Storeの説明文・note下書きの素材づくり
+
+### 共通の決まり
+- 実装を任せるときは、別のworktreeを使う
+- 結果は差分とテストで確認してから採用し、実際に使われたモデルも報告する
+- 最終レビューは、そのコードを書いていない方のエージェントが行う
+- 課金・広告・ランキングなど、壊れると困る部分は同じ指示を両方に投げて、良い方をマージする
+- 作業が終わったら作業ブランチにまとめて1回pushする。mainには直接pushしない
+<!-- agent-split:end -->
